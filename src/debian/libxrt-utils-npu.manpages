@@ -1,2 +1,5 @@
 debian/man/aiebu-asm.1
 debian/man/aiebu-dump.1
+debian/man/aiebu-transform.1
+debian/man/xrt-capture.1
+debian/man/xrt-runner.1

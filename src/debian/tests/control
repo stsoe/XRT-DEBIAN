@@ -1,0 +1,2 @@
+Tests: xrt-smi
+Depends: libxrt-utils-npu

@@ -1,0 +1,37 @@
+.\" SPDX-License-Identifier: Apache-2.0
+.TH XBTOP 1 "March 2026" "XRT" "User Commands"
+.SH NAME
+xbtop \- interactive monitor for XRT device metrics
+.SH SYNOPSIS
+.B xbtop
+\-d \fIBDF\fR
+[\-r \fISECONDS\fR]
+.SH DESCRIPTION
+.B xbtop
+displays live accelerator device metrics in a terminal interface,
+including memory usage, DMA transfer statistics, dynamic region activity,
+and power data.
+.PP
+The interface is interactive and refreshes continuously until quit.
+.SH OPTIONS
+.TP
+.B \-d, \-\-device
+Target device BDF (required).
+.TP
+.B \-r, \-\-refresh_rate
+Refresh period in seconds.
+.TP
+.B \-h, \-\-help
+Show help and exit.
+.SH INTERACTIVE KEYS
+.TP
+.B q
+Quit.
+.TP
+.B n / p
+Next / previous report.
+.TP
+.B < / >
+Previous / next page.
+.SH SEE ALSO
+.BR xrt-smi (1)

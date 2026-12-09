@@ -23,10 +23,14 @@ find . -depth -type f -name \*.swn -exec /bin/rm {} \;
 find . -depth -type f -name \*.swo -exec /bin/rm {} \;
 
 /bin/rm -rf xdna/xdna-driver/xrt
+/bin/rm -rf xdna/xdna-driver/drivers
 /bin/rm -rf xdna/xdna-driver/src/driver
 /bin/rm -rf xdna/xdna-driver/src/shim_ve2
+/bin/rm -rf xdna/xdna-driver/build
+/bin/rm -rf xdna/xdna-driver/test
 /bin/rm -rf xdna/xdna-driver/tools/bins
 /bin/rm -rf xdna/xdna-driver/tools
+/bin/rm -rf xdna/xdna-driver/vtd
 
 /bin/rm -rf xrt/XRT/src/runtime_src/core/common/aiebu/build.gradle
 /bin/rm -rf xrt/XRT/src/runtime_src/core/common/aiebu/gradle.properties

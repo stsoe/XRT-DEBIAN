@@ -6,9 +6,9 @@ python/*
 runtime_src/*
 bins/lib/*
 usr/bin/*.sh
-usr/bin/xrt-replay
 usr/bin/mpd
 usr/bin/msd
+usr/bin/xrt-replay
 usr/etc/*.service
 usr/etc/nagios-plugins
 usr/include/m*d_plugin.h
@@ -21,5 +21,14 @@ usr/local/bin/xbflash
 usr/share/completions/*
 usr/share/doc/CHANGELOG.rst
 usr/share/doc/CONTRIBUTING.rst
+usr/include/hip/amd_detail/*
+usr/include/hip/channel_descriptor.h
+usr/include/hip/driver_types.h
+usr/include/hip/hip_common.h
+usr/include/hip/hip_runtime_api.h
+usr/include/hip/hip_version.h
+usr/include/hip/linker_types.h
+usr/include/hip/surface_types.h
+usr/include/hip/texture_types.h
 usr/src/xrt-aws*
 usr/version.json

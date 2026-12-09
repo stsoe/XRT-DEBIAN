@@ -1,4 +1,3 @@
-usr/bin/xclbinutil
-usr/bin/xrt-capture
 usr/bin/xrt-smi
+usr/bin/xclbinutil
 etc/OpenCL/vendors/*.icd

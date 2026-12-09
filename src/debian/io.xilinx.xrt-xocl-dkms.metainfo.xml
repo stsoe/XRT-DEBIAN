@@ -28,9 +28,11 @@
   </keywords>
   <url type="homepage">https://www.xilinx.com/products/design-tools/vitis/xrt.html</url>
   <url type="bugtracker">https://github.com/Xilinx/XRT/issues</url>
-  <metadata_license>apache-2.0</metadata_license>
-  <project_license>GPL-2.0+ and Apache-2.0</project_license>
-  <developer_name>Xilinx Inc / AMD</developer_name>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later AND Apache-2.0</project_license>
+  <developer id="amd.com">
+    <name>Advanced Micro Devices, Inc</name>
+  </developer>
   
   <!-- Hardware support information -->
   <provides>

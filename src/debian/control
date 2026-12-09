@@ -1,5 +1,6 @@
 Source: xrt
 Section: libs
+Priority: optional
 Maintainer: Debian Xilinx Package Maintainers <team+pkg-xilinx@tracker.debian.org>
 Uploaders: Punit Agrawal <punit@debian.org>,
 	   Nobuhiro Iwamatsu <iwamatsu@debian.org>,
@@ -39,9 +40,10 @@ Vcs-Git: https://salsa.debian.org/xilinx-packages-team/xrt.git
 Vcs-Browser: https://salsa.debian.org/xilinx-packages-team/xrt
 
 Package: libxrt2
+Priority: optional
 Architecture: arm64 amd64
 Depends: ${misc:Depends}, ${shlibs:Depends}
-Breaks: libxrt1 (<< ${binary:Version}),
+Breaks: libxrt1 (<< 1:2.21.75+dfsg-4),
         libxrt-alveo2 (<< 1:2.21.70-3)
 Conflicts: libxrt1
 Replaces: libxrt1
@@ -59,10 +61,14 @@ Description: Xilinx Runtime (XRT) - runtime libraries
  This package provides the runtime environment for xrt.
 
 Package: libxrt-npu2
+Priority: optional
 Architecture: arm64 amd64
 Depends: ${misc:Depends},
 	 ${shlibs:Depends},
-Breaks: libxrt2 (<< 202520.2.20.172-1)
+Breaks: libxrt2 (<< 202520.2.20.172-1),
+	libxrt1 (<< 1:2.21.75+dfsg-4)
+Conflicts: libxrt1
+Replaces: libxrt1 (<< 1:2.21.75+dfsg-4)
 Description: Xilinx Runtime (XRT) NPU - runtime libraries
  Xilinx Runtime library (XRT) is an open-source easy to
  use software stack that facilitates management and usage of
@@ -77,11 +83,15 @@ Description: Xilinx Runtime (XRT) NPU - runtime libraries
  This package provides the runtime environment for XRT NPU.
 
 Package: libxrt-alveo2
+Priority: optional
 Architecture: arm64 amd64
 Depends: ${misc:Depends},
 	 ${shlibs:Depends},
-Breaks: libxrt2 (<< 1:2.21.70-3)
-Replaces: libxrt2 (<< 1:2.21.70-3)
+Breaks: libxrt2 (<< 1:2.21.70-3),
+	libxrt1 (<< 1:2.21.75+dfsg-4)
+Conflicts: libxrt1
+Replaces: libxrt2 (<< 1:2.21.70-3),
+	libxrt1 (<< 1:2.21.75+dfsg-4)
 Description: Xilinx Runtime (XRT) ALVEO - runtime libraries
  Xilinx Runtime library (XRT) is an open-source easy to
  use software stack that facilitates management and usage of
@@ -96,12 +106,15 @@ Description: Xilinx Runtime (XRT) ALVEO - runtime libraries
  This package provides the runtime environment for XRT Alveo.
 
 Package: python3-xrt
+Priority: optional
 Architecture: arm64 amd64
 Section: python
 Depends: ${misc:Depends},
 	 ${shlibs:Depends},
 	 ${python3:Depends},
 	 libxrt2 (= ${binary:Version})
+Breaks: libxrt-utils (<< ${binary:Version})
+Replaces: libxrt-utils (<< ${binary:Version})
 Description: Xilinx Runtime (XRT) - Python bindings
  Xilinx Runtime library (XRT) is an open-source easy to
  use software stack that facilitates management and usage of
@@ -116,14 +129,17 @@ Description: Xilinx Runtime (XRT) - Python bindings
  This package provides Python bindings for XRT.
 
 Package: libxrt-dev
+Priority: optional
 Architecture: arm64 amd64
 Section: libdevel
 Depends: ${misc:Depends},
-	 ${shlibs:Depends},
 	 python3-xrt (= ${binary:Version}),
 	 libxrt2 (= ${binary:Version}),
 	 libxrt-npu2 (= ${binary:Version}),
 	 libxrt-alveo2 (= ${binary:Version})
+Breaks: libxrt1 (<< 1:2.21.75+dfsg-4)
+Conflicts: libxrt1
+Replaces: libxrt1 (<< 1:2.21.75+dfsg-4)
 Description: Xilinx Runtime (XRT) - development files
  Xilinx Runtime library (XRT) is an open-source easy to
  use software stack that facilitates management and usage of
@@ -138,6 +154,7 @@ Description: Xilinx Runtime (XRT) - development files
  This package provides the development environment for xrt.
 
 Package: libxrt-utils
+Priority: optional
 Architecture: arm64 amd64
 Section: utils
 Depends: ${misc:Depends},
@@ -157,6 +174,7 @@ Description: Xilinx Runtime (XRT) - runtime -- utilities
  This package contains utilities from the xrt project.
 
 Package: libxrt-utils-npu
+Priority: optional
 Architecture: arm64 amd64
 Section: utils
 Depends: ${misc:Depends},
@@ -177,12 +195,15 @@ Description: Xilinx Runtime (XRT) NPU - runtime -- utilities
  This package contains a utilities from the XRT NPU project.
 
 Package: libxrt-utils-alveo
+Priority: optional
 Architecture: arm64 amd64
 Section: utils
 Depends: ${misc:Depends},
 	 ${shlibs:Depends},
 	 libxrt-utils,
 	 libxrt-alveo2 (= ${binary:Version})
+Breaks: libxrt-utils (<< ${binary:Version})
+Replaces: libxrt-utils (<< ${binary:Version})
 Description: Xilinx Runtime (XRT) ALVEO - runtime -- utilities
  Xilinx Runtime library (XRT) is an open-source easy to
  use software stack that facilitates management and usage of
@@ -197,6 +218,7 @@ Description: Xilinx Runtime (XRT) ALVEO - runtime -- utilities
  This package contains a utilities from the XRT Alveo project.
 
 Package: xrt-xocl-dkms
+Priority: optional
 Architecture: amd64
 Section: kernel
 Depends: ${misc:Depends},

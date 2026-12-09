@@ -4,11 +4,11 @@
 
 #set -e
 
-# Get the directory where this script is located (TheRock root)
+# Get the directory where this script is located
 SCRIPT_DIR=$(readlink -f $(dirname ${BASH_SOURCE[0]}))
 ROOT_DIR=$(readlink -f $SCRIPT_DIR/../..)
 HERE=$PWD
-VERSION=2.25.0
+VERSION=2.27.0
 
 # Update submodules, can only done as user
 # git submodule update --init --recursive
@@ -37,7 +37,7 @@ tar \
   --exclude='fedora' \
   --transform "s,^\(\./\)\?,xrt-${VERSION}/," \
   --exclude-vcs \
-  -czf "xrt-${VERSION}.tar.gz" .
+  -czf "/tmp/upstream/xrt-${VERSION}.tar.gz" .
 
 # Apply patches. For local native builds (see debian/source/format)
 # debuild does not apply patches automatically.
