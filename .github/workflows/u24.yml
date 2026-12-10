@@ -23,7 +23,7 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build -t xrt-u24 -f dockerfiles/ubuntu_2404.Dockerfile dockerfiles/
+          docker build -t xrt-u24 -f dockerfiles/debian/ubuntu_2404.Dockerfile dockerfiles/debian/
 
       - name: Prepare build artifacts directory
         run: |
@@ -36,7 +36,7 @@ jobs:
             -v ${{ github.workspace }}/build-output:/build-output \
             -w /workspace \
             xrt-u24 \
-            bash -c "dockerfiles/build.sh && cp -v /tmp/upstream/*.deb /tmp/upstream/*.ddeb /tmp/upstream/*.tar.* /tmp/upstream/*.changes /build-output/ 2>/dev/null || true"
+            bash -c "dockerfiles/debian/build.sh && cp -v /tmp/upstream/*.deb /tmp/upstream/*.ddeb /tmp/upstream/*.tar.* /tmp/upstream/*.changes /build-output/ 2>/dev/null || true"
 
       - name: List build artifacts
         if: always()
