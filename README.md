@@ -1,6 +1,6 @@
 # XRT-DEBIAN
-Mono repository for building AMD XDNA user space components for upstream
-to Debian.
+Mono repository for building AMD XDNA user space components for upstreaming
+to Debian and Fedora.
 
 ## Code base
 The repository is a lightweight mono repo made up from following submodules
@@ -10,26 +10,41 @@ The repository is a lightweight mono repo made up from following submodules
 
 ### Content
 Besides the submodule pointers, this repo contains Dockerfiles
-and build scripts for building the upstream packages using `debuild`.
+and build scripts for building the upstream packages using `debuild` or `rpmbuild`.
 
 ```
 .
 ├── dockerfiles
-│   ├── build.sh                    # build script executed within docker container
-│   ├── debian_unstable.Dockerfile  # Dockerfile 
-│   ├── docker-build.sh             # Build docker container manually
-│   └── docker-run.sh               # Run the manually built docker container
-├── LICENSE                         # Apache-2.0
-├── README.md                       # This file
+│   ├── common
+│   │   └── filter-sources.sh          # Script to filter sources before creating tarball
+│   ├── debian
+│   │   ├── build.sh                   # Build script executed within docker container
+│   │   ├── debian_unstable.Dockerfile # Dockerfile
+│   │   ├── docker-build.sh            # Build docker image locally
+│   │   ├── docker-run.sh              # Create / start container from image
+│   │   ├── ubuntu_2404.Dockerfile     # Dockerfile for Ubuntu24.04
+│   │   └── ubuntu_2610.Dockerfile     # Dockerfile for Ubuntu26.10
+│   └── fedora
+│       ├── build-release.sh           # Build script to build fedora from XRT release
+│       ├── build.sh                   # Build script to build to build from sources
+│       ├── docker-build.sh            # Build docker image locally
+│       ├── docker-run.sh              # Create / start container from image
+│       ├── f42.Dockerfile             # Dockerfile, use with docker-build.sh
+│       ├── f44.Dockerfile             # Dockerfile, use with docker-build.sh
+│       └── f46.Dockerfile             # Dockerfile, use with docker-build.sh
+├── LICENSE
+├── README.md
 └── src
-    ├── CMakeLists.txt              # Top-level CMakefile invoked by debian/rules
-    ├── debian/                     # Meta-data for Debian build
+    ├── CMakeLists.txt
+    ├── debian/
+    ├── fedora/
     ├── xdna
     │   ├── CMakeLists.txt
-    │   └── xdna-driver/            # xdna-driver submodule
+    │   └── xdna-driver/               # xdna-driver submodule
     └── xrt
         ├── CMakeLists.txt
-        └── XRT/                    # XRT submodule
+        ├── man/                       # man pages created with help2man
+        └── XRT/                       # XRT submodule
 ```
 
 The git hash of the `XRT` submodule pointer is exactly the 
