@@ -23,7 +23,9 @@ RUN apt-get update && \
         help2man \
         systemtap-sdt-dev \
         quilt \
-        ccache
+        ccache \
+        git \
+        equivs
 
 # Configure git to trust all directories (needed for version detection in containers)
 RUN git config --global --add safe.directory '*'
